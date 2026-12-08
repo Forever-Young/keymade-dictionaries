@@ -72,6 +72,28 @@ for l in $WIKI_LANGS; do
   printf 'Word list counted from the %s Wikipedia, CC BY-SA 4.0:\nhttps://dumps.wikimedia.org/%swiki/\nBuilt by %s\n' "$l" "$l" "$REPO" > "$PACKS/words-$l/SOURCE.txt"
 done
 
+# Next-word pairs for every word-list language, counted from the start of its Wikipedia
+# (PAIRS_BYTES of the compressed dump, 120 MB by default) against the word list just built
+# (Serbian's is in Cyrillic, as its Wikipedia mostly is).
+PAIRS=$SRC/pairs
+mkdir -p "$PAIRS"
+for l in $FREQ_LANGS $WIKI_LANGS $GLIDE_LANGS; do
+  [ -s "$PAIRS/$l.txt" ] && continue
+  wiki=$l; [ "$l" = nb ] && wiki=no
+  curl -sfL "https://dumps.wikimedia.org/${wiki}wiki/latest/${wiki}wiki-latest-pages-articles.xml.bz2" \
+    | head -c "${PAIRS_BYTES:-120000000}" | bzcat 2>/dev/null \
+    | python3 -I "$ROOT/scripts/count_pairs.py" "$PACKS/words-$l/words.txt" > "$PAIRS/$l.tmp" && mv "$PAIRS/$l.tmp" "$PAIRS/$l.txt"
+done
+
+# The app looks pairs up by binary search: sort by the first word's bytes, keeping each
+# word's followers commonest first.
+for l in $FREQ_LANGS $WIKI_LANGS $GLIDE_LANGS; do
+  if [ -s "$PAIRS/$l.txt" ]; then
+    LC_ALL=C sort -s -k1,1 "$PAIRS/$l.txt" > "$PACKS/words-$l/pairs.txt"
+    printf 'Next-word pairs counted from the %s Wikipedia, CC BY-SA 4.0:\nhttps://dumps.wikimedia.org/%swiki/\n' "$l" "$l" >> "$PACKS/words-$l/SOURCE.txt"
+  fi
+done
+
 VERSION=${PACK_VERSION:-1}
 entry() {  # id language name [kind]
   aa archive -d "$PACKS/$1" -o "$OUT/$1.aar" -a lzfse
