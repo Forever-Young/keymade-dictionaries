@@ -23,7 +23,8 @@ REF = re.compile(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", re.S)
 TAG = re.compile(r"<[^>]*>|&[a-z]+;")
 # Runs of words separated only by spaces (an apostrophe inside a word is part of it).
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
-CHUNK = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*(?:[  ]+[^\W\d_]+(?:['’][^\W\d_]+)*)*")
+# A chunk never starts right after a digit and a hyphen ("1-я улица"): that word is an ending.
+CHUNK = re.compile(r"(?<!\d-)[^\W\d_]+(?:['’][^\W\d_]+)*(?:[  ]+[^\W\d_]+(?:['’][^\W\d_]+)*)*")
 BRACES = re.compile(r"(\{\{|\}\})")
 
 TOP_WORDS = 30000
