@@ -119,6 +119,7 @@ func words(_ dir: String, _ alphabetsFile: String, _ out: String) throws {
             guard f.count == 2, let n = Int(f[1]), n >= 3 else { continue }
             var w = f[0].lowercased()
             if code == "sr" { w = serbianCyrillic(w) }
+            if code == "ro" { w = w.replacingOccurrences(of: "ş", with: "ș").replacingOccurrences(of: "ţ", with: "ț") }
             guard w.count > 1 || n > 1000, w.first!.isLetter, w.allSatisfy(alphabet.contains) else { continue }
             list.append(w)
         }

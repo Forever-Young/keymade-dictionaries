@@ -30,14 +30,17 @@ fi
 MOZC=$SRC/mozc/src/data/dictionary_oss
 
 # Word lists: FrequencyWords (subtitles) where it has the language, else counted from that
-# language's Wikipedia.
+# language's Wikipedia. FREQ_LANGS are languages iOS has no spell checker for; GLIDE_LANGS,
+# languages it has, are for glide typing, which needs every word with its rank.
 FREQ=$SRC/freq
 mkdir -p "$FREQ"
 FREQ_LANGS="bs ca et eu gl hr lv mk sk sq sr"
-WIKI_LANGS="be cy mt"
-for l in $FREQ_LANGS; do
+GLIDE_LANGS="bg cs da de el en es fi fr hu is it lt nb nl pl pt ro ru sl sv tr uk"
+WIKI_LANGS="be cy mt ga"
+for l in $FREQ_LANGS $GLIDE_LANGS; do
+  src=$l; [ "$l" = nb ] && src=no   # FrequencyWords names Norwegian Bokmål "no"
   [ -s "$FREQ/${l}_50k.txt" ] || curl -sfL -o "$FREQ/${l}_50k.txt" \
-    "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/$l/${l}_50k.txt"
+    "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/$src/${src}_50k.txt"
 done
 for l in $WIKI_LANGS; do
   if [ ! -s "$FREQ/${l}_50k.txt" ]; then
@@ -62,7 +65,7 @@ cp "$SRC/rime-luna-pinyin/LICENSE" "$PACKS/zh-hant/LICENSE.txt"
 printf 'Made from the Mozc open dictionary (see LICENSE-dictionary.txt):\nhttps://github.com/google/mozc\nBuilt by %s\n' "$REPO" > "$PACKS/ja-mozc/SOURCE.txt"
 printf 'Made from rime-pinyin-simp (Apache-2.0):\nhttps://github.com/rime/rime-pinyin-simp\nBuilt by %s\n' "$REPO" > "$PACKS/zh-hans/SOURCE.txt"
 printf 'Made from rime-luna-pinyin and rime-essay (LGPL-3.0); this pack is LGPL-3.0 too:\nhttps://github.com/rime/rime-luna-pinyin\nhttps://github.com/rime/rime-essay\nBuilt by %s\n' "$REPO" > "$PACKS/zh-hant/SOURCE.txt"
-for l in $FREQ_LANGS; do
+for l in $FREQ_LANGS $GLIDE_LANGS; do
   printf 'Word list made from FrequencyWords (OpenSubtitles 2018), CC BY-SA 4.0:\nhttps://github.com/hermitdave/FrequencyWords\nBuilt by %s\n' "$REPO" > "$PACKS/words-$l/SOURCE.txt"
 done
 for l in $WIKI_LANGS; do
@@ -80,7 +83,12 @@ entry() {  # id language name [kind]
 name() {  # code → English name
   case $1 in be) echo Belarusian;; bs) echo Bosnian;; ca) echo Catalan;; cy) echo Welsh;; et) echo Estonian;;
     eu) echo Basque;; gl) echo Galician;; hr) echo Croatian;; lv) echo Latvian;; mk) echo Macedonian;;
-    mt) echo Maltese;; sk) echo Slovak;; sq) echo Albanian;; sr) echo Serbian;; *) echo "$1";; esac
+    mt) echo Maltese;; sk) echo Slovak;; sq) echo Albanian;; sr) echo Serbian;;
+    bg) echo Bulgarian;; cs) echo Czech;; da) echo Danish;; de) echo German;; el) echo Greek;; en) echo English;;
+    es) echo Spanish;; fi) echo Finnish;; fr) echo French;; ga) echo Irish;; hu) echo Hungarian;; is) echo Icelandic;;
+    it) echo Italian;; lt) echo Lithuanian;; nb) echo Norwegian;; nl) echo Dutch;; pl) echo Polish;; pt) echo Portuguese;;
+    ro) echo Romanian;; ru) echo Russian;; sl) echo Slovenian;; sv) echo Swedish;; tr) echo Turkish;; uk) echo Ukrainian;;
+    *) echo "$1";; esac
 }
 rm -f "$OUT"/*.aar
 {
@@ -88,7 +96,7 @@ rm -f "$OUT"/*.aar
   entry ja-mozc ja "Japanese (kana to kanji)"; printf ','
   entry zh-hans zh-Hans "Simplified Chinese (pinyin)"; printf ','
   entry zh-hant zh-Hant "Traditional Chinese (pinyin, Zhuyin)"
-  for l in $FREQ_LANGS $WIKI_LANGS; do
+  for l in $FREQ_LANGS $WIKI_LANGS $GLIDE_LANGS; do
     printf ','
     entry "words-$l" "$l" "$(name "$l") words" wordList
   done

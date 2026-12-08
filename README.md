@@ -1,8 +1,9 @@
 # Keymade dictionaries
 
 Dictionaries that the Keymade keyboard downloads when a layout needs them: kana-to-kanji
-conversion for Japanese, pinyin and Zhuyin conversion for Chinese, and word lists for
-languages iOS has no spelling dictionary for. The packs are published as release assets;
+conversion for Japanese, pinyin and Zhuyin conversion for Chinese, and word lists: for
+languages iOS has no spelling dictionary for, and (since v2) for the others too, because
+glide typing needs every word with its rank. The packs are published as release assets;
 this repository holds the code that builds them.
 
 The app reads `catalog.json` from the latest release:
@@ -44,6 +45,10 @@ Needs macOS with Swift, `git`, `curl`, `bzcat`, `python3` and `aa`.
 scripts/make_packs.sh work v2      # sources in work/src, packs in work/packs, uploads in work/out
 gh release create v2 work/out/*    # catalog.json and every .aar
 ```
+
+Release v2 added the word lists for the languages iOS checks (bg cs da de el en es fi fr
+ga hu is it lt nb nl pl pt ro ru sl sv tr uk) and only uploaded those: its catalog points the
+v1 packs at their v1 addresses, so installed copies stay as they are.
 
 `PACK_VERSION=2` raises the packs' version so installed copies are replaced. The Wikipedia
 word lists are counted with `scripts/count_words.py`; the first build downloads about
