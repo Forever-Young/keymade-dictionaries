@@ -1,4 +1,5 @@
 {
+  "ar" : "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي",
   "be" : "'абвгдежзйклмнопрстуфхцчшыьэюяёіўґ",
   "bg" : "абвгдежзийклмнопрстуфхцчшщъьюяѝѣ",
   "bs" : "abcdefghijklmnopqrstuvwxyzćčđšž",
@@ -12,10 +13,12 @@
   "es" : "abcdefghijklmnopqrstuvwxyzªºàáçèéíïñóúü",
   "et" : "abcdefghijklmnopqrstuvwxyzäõöüšž",
   "eu" : "abcdefghijklmnopqrstuvwxyzçñü",
+  "fa" : "ءآأؤئابةتثجحخدذرزژسشصضطظعغفقکگلمنهوپچیۀ‌",
   "fi" : "abcdefghijklmnopqrstuvwxyzäåöšž",
   "fr" : "abcdefghijklmnopqrstuvwxyzàâæçèéêëîïôùûüÿœ",
   "ga" : "abcdefghijklmnopqrstuvwxyzáéíóú",
   "gl" : "abcdefghijklmnopqrstuvwxyzáéíñóúü",
+  "he" : "אבגדהוזחטיךכלםמןנסעףפץצקרשת",
   "hr" : "abcdefghijklmnopqrstuvwxyzćčđšž",
   "hu" : "abcdefghijklmnopqrstuvwxyzáéíóöúüőű",
   "is" : "abcdefghijklmnopqrstuvwxyzáæéíðóöúýþ",
